@@ -8,8 +8,9 @@
   --very-dark-gray: hsl(240, 2%, 7%);
   --very-dark-gray-transparent: hsla(240, 2%, 18%, 50%);
   --dark-grayish-blue: hsl(227, 6%, 30%);
+  --subtitle-gray: hsl(227, 10%, 60%);
   --white: hsl(0, 0%, 100%);
-  --almost-white: hsl(0, 0%, 75%);
+  --almost-white: hsl(0, 0%, 78%);
 }
 
 @font-face {
@@ -17,6 +18,7 @@
   src: url("./assets/fonts/NeueKonstantGrotesk-Book.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 * {
@@ -26,6 +28,9 @@
 
 main {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
 body {
@@ -42,20 +47,19 @@ body {
   justify-content: flex-start;
   text-align: center;
   background-color: var(--very-dark);
-  background: radial-gradient(ellipse at bottom, var(--white), hsla(125, 86%, 70%, 0.82), var(--very-dark) 35%);
+  background: radial-gradient(
+    ellipse at bottom,
+    var(--white),
+    hsla(125, 86%, 70%, 0.82),
+    var(--very-dark) 35%
+  );
   background-size: 600% 190%;
-  animation: pulse-gradient 16s ease-in-out infinite;
 }
 
-#overlay {
-  height: 100vh;
-  width: 100vw;
-  background-color: var(--very-dark);
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  display: block;
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: pulse-gradient 16s ease-in-out infinite;
+  }
 }
 
 h1 {
@@ -76,12 +80,18 @@ h1::before {
   vertical-align: middle;
   margin-right: 12px;
   box-shadow: 0 0 10px var(--green);
-  animation: pulsing 4s ease infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  h1::before {
+    animation: pulsing 4s ease infinite;
+  }
 }
 
 p {
-  color: var(--dark-grayish-blue);
-  line-height: 0.85;
+  color: var(--subtitle-gray);
+  line-height: 1.4;
+  padding: 0 16px;
 }
 
 nav {
@@ -94,8 +104,9 @@ nav {
 
 ul {
   list-style: none;
-  padding: 0px 24px;
-  margin-top: 52px;
+  padding: 0 24px;
+  margin-top: 40px;
+  margin-bottom: 48px;
 }
 
 li a {
@@ -105,19 +116,22 @@ li a {
   line-height: 1.3;
   text-decoration: none;
   display: block;
-  padding: 16px 0px 4px 0px;
+  padding: 16px 0 6px 0;
   border-radius: 8px;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  animation: highlight-item 3s ease 1;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-
+li a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
 
 ul:hover li a {
   color: var(--dark-grayish-blue);
 }
 
-ul:hover li a:hover {
+ul:hover li a:hover,
+ul:hover li a:focus-visible {
   color: var(--white);
   background-color: var(--very-dark-gray-transparent);
 }
@@ -131,21 +145,6 @@ ul:hover li a:hover {
   25%,
   75% {
     box-shadow: 0 0 15px var(--green), 0 0 10px -3px var(--white);
-  }
-}
-
-@keyframes highlight-item {
-  0%,
-  10%,
-  20%,
-  100% {
-    color: var(--almost-white);
-    background-color: transparent;
-  }
-  13%,
-  16% {
-    color: var(--white);
-    background-color: var(--very-dark-gray);
   }
 }
 
@@ -176,8 +175,7 @@ ul:hover li a:hover {
 
   li a {
     font-size: 2.4rem;
-    padding: 12px 64px 0px 64px;
-    animation: none; /* Disable animation on desktop */
+    padding: 12px 64px 4px 64px;
   }
 
   ul {
